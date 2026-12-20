@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMart | Mega Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <span class="logo-1">QuickMart</span><span class="logo-2">Mega</span><span class="logo-3">Store</span>
+        </div>
+    </div>
+
+    <div id="loginPage" class="full-overlay">
+        <div class="page-container">
+            <nav class="page-nav">
+                <i class="ph ph-user-circle"></i>
+                <h3>User Login</h3>
+            </nav>
+            <div style="padding: 20px;">
+                <input type="text" id="userName" placeholder="Enter Full Name" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px;">
+                <input type="tel" id="userPhone" placeholder="Enter 10-digit Mobile" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px;">
+                <button class="final-btn" onclick="handleLogin()">
+                    <span>Continue Shopping</span>
+                    <i class="ph ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand" onclick="location.reload()" style="cursor:pointer">
+                <span class="logo-1">QuickMart</span><span class="logo-2">Mega</span><span class="logo-3">Store</span>
+            </div>
+            
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search 10,000+ products...">
+            </div>
+
+            <div id="userProfile" onclick="showLoginPage()" style="cursor:pointer; text-align:right">
+                <small style="display:block; color:#777">Account</small>
+                <strong id="displayUserName" style="color:var(--green)">Login</strong>
+            </div>
+
+            <div class="cart-pill" onclick="showCartPage()">
+                <i class="ph-fill ph-shopping-cart"></i>
+                <div class="cart-text">
+                    <span id="cartItemCount">0 Items</span>
+                    <strong id="cartTotalAmt">₹0</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-body">
+        <aside class="sidebar">
+            <div class="cat-link active" onclick="filterData('All', this)">All Products</div>
+            <div class="cat-link" onclick="filterData('Dairy', this)">Dairy & Breakfast</div>
+            <div class="cat-link" onclick="filterData('Snacks', this)">Snacks & Munchies</div>
+            <div class="cat-link" onclick="filterData('Vegetables', this)">Fruits & Veggies</div>
+            <div class="cat-link" onclick="filterData('Electronics', this)">Electronics</div>
+            <div class="cat-link" onclick="filterData('Fashion', this)">Fashion & Clothes</div>
+            <div class="cat-link" onclick="filterData('Household', this)">Household</div>
+        </aside>
+
+        <main class="content">
+            <div class="promo-slider">
+                <img src="https://onemg.gumlet.io/a_ignore,w_1013,h_250,c_fit,q_auto,f_auto/7da94a1d-7208-410e-a6a9-85e683777558.png" alt="Promo">
+            </div>
+            <h2 id="categoryTitle">All Products</h2>
+            <div class="product-grid" id="productGrid"></div>
+            <div id="loading-trigger" style="text-align: center; padding: 20px; color: #888;">
+                <i class="ph-bold ph-circle-notch ph-spin"></i> Loading more items...
+            </div>
+        </main>
+    </div>
+
+    <div id="cartPage" class="full-overlay">
+        <div class="page-container">
+            <nav class="page-nav">
+                <i class="ph ph-arrow-left" onclick="closeCartPage()" style="cursor:pointer"></i>
+                <h3>Review Order</h3>
+            </nav>
+            <div id="fullCartList" class="items-review-list"></div>
+            <div class="checkout-footer">
+                <button class="gps-trigger-btn" onclick="openGPSPage()">
+                    <span>Proceed to Delivery</span>
+                    <strong id="finalBillAmt">₹0</strong>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gpsPage" class="full-overlay">
+        <div class="page-container">
+            <nav class="page-nav">
+                <i class="ph ph-arrow-left" onclick="closeGPSPage()" style="cursor:pointer"></i>
+                <h3>Delivery Address</h3>
+            </nav>
+            <div class="map-bg">
+                <div class="marker-container">
+                    <i class="ph-fill ph-map-pin"></i>
+                    <div class="pulse"></div>
+                </div>
+            </div>
+            <div class="address-box">
+                <div class="address-details">
+                    <i class="ph-fill ph-navigation-arrow"></i>
+                    <div style="flex:1">
+                        <p id="liveAddress">Detecting location...</p>
+                        <select id="shopPreference" style="width: 100%; margin-top: 10px; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                            <option value="Kalyan Mega Store - Main Branch">Kalyan Mega Store - Main Branch</option>
+                            <option value="Kalyan Express - City Center">Kalyan Express - City Center</option>
+                        </select>
+                        <input type="text" id="manualAddress" placeholder="House No / Street Name" style="width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    </div>
+                </div>
+                <button class="final-btn" onclick="confirmOrder()">
+                    <span>Place Mega Order</span>
+                    <i class="ph ph-check-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
